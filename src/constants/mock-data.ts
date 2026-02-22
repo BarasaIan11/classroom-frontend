@@ -2,30 +2,30 @@ import { Subject } from "../types";
 
 export const MOCK_SUBJECTS: Subject[] = [
   {
-    id: "1",
+    id: 1,
     code: "CS101",
     name: "Introduction to Computer Science",
     department: "CS",
     description:
-      "Fundamental concepts of computing, problem solving, algorithms, and programming using an imperative language.",
+      "An introductory course covering the fundamental concepts of computer science and programming.",
     createdAt: new Date().toISOString(),
   },
   {
-    id: "2",
+    id: 2,
     code: "MATH201",
     name: "Calculus II",
     department: "Math",
     description:
-      "Techniques of integration, sequences and series, parametric equations, and polar coordinates with applications.",
+      "Advanced study of integration, sequences, series, and power series.",
     createdAt: new Date().toISOString(),
   },
   {
-    id: "3",
-    code: "BIO150",
-    name: "Principles of Biology",
-    department: "Bio",
+    id: 3,
+    code: "ENG102",
+    name: "Literature and Composition",
+    department: "English",
     description:
-      "Overview of cellular biology, genetics, evolution, and ecology for students pursuing life sciences.",
+      "A course focused on critical reading and writing through the study of various literary genres.",
     createdAt: new Date().toISOString(),
   },
 ];
