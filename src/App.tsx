@@ -33,6 +33,10 @@ function App() {
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 projectId: "n6Vzx0-MAH9mG-wNjPJP",
+                title: {
+                  text: "Classroom",
+                  icon: <BookOpen />,
+                },
               }}
               resources={[
                 {

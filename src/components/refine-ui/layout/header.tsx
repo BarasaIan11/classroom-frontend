@@ -1,4 +1,3 @@
-import { UserAvatar } from "@/components/refine-ui/layout/user-avatar";
 import { ThemeToggle } from "@/components/refine-ui/theme/theme-toggle";
 import {
   DropdownMenu,
@@ -8,11 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import {
-  useActiveAuthProvider,
-  useLogout,
-  useRefineOptions,
-} from "@refinedev/core";
+import { useLogout, useRefineOptions } from "@refinedev/core";
 import { LogOutIcon } from "lucide-react";
 
 export const Header = () => {
@@ -37,7 +32,7 @@ function DesktopHeader() {
         "bg-sidebar",
         "pr-3",
         "justify-end",
-        "z-40"
+        "z-40",
       )}
     >
       <ThemeToggle />
@@ -66,7 +61,7 @@ function MobileHeader() {
         "bg-sidebar",
         "pr-3",
         "justify-between",
-        "z-40"
+        "z-40",
       )}
     >
       <SidebarTrigger
@@ -92,7 +87,7 @@ function MobileHeader() {
           {
             "pl-3": !open,
             "pl-5": open,
-          }
+          },
         )}
       >
         <div>{title.icon}</div>
@@ -105,7 +100,7 @@ function MobileHeader() {
             {
               "opacity-0": !open,
               "opacity-100": open,
-            }
+            },
           )}
         >
           {title.text}
@@ -118,8 +113,11 @@ function MobileHeader() {
 }
 
 const UserDropdown = () => {
-  const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  // Auth provider not yet implemented, return empty for now
+  return null;
 
+  /* Uncomment when auth is implemented:
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const authProvider = useActiveAuthProvider();
 
   if (!authProvider?.getIdentity) {
@@ -147,6 +145,7 @@ const UserDropdown = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+  */
 };
 
 Header.displayName = "Header";
