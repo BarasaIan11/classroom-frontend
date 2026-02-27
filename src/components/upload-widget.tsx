@@ -71,21 +71,24 @@ const UploadWidget = ({ value = null, onChange, disabled = false }) => {
   return (
     <div className="space-y-2">
       {preview ? (
-        <div className="upload-preview">
+        <div className="upload-preview space-y-2">
           <img src={preview.url} alt="Uploaded file" />
+          <button
+            type="button"
+            className="upload-replace-button"
+            onClick={openWidget}
+            disabled={disabled}
+          >
+            Replace image
+          </button>
         </div>
       ) : (
-        <div
+        <button
+          type="button"
           className="upload-dropzone"
-          role="button"
-          tabIndex={0}
           onClick={openWidget}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              openWidget();
-            }
-          }}
+          disabled={disabled}
+          aria-disabled={disabled}
         >
           <div className="upload-prompt">
             <UploadCloud className="icon" />
@@ -94,7 +97,7 @@ const UploadWidget = ({ value = null, onChange, disabled = false }) => {
               <p>PNG, JPG up to 5MB</p>
             </div>
           </div>
-        </div>
+        </button>
       )}
     </div>
   );
